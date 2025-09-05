@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <Sdk Name="Aspire.AppHost.Sdk" Version="9.4.2"/>
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <UserSecretsId>b237162e-4454-4418-8e93-a30495434b19</UserSecretsId>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Aspire.Hosting.AppHost" Version="9.4.2"/>
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\WebShop.App\WebShop.App.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="modules\" />
+    </ItemGroup>
+
+</Project>

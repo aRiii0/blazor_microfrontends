@@ -1,0 +1,20 @@
+﻿@using MudBlazor
+@using WebShop.EventBus
+<MudPaper>
+    <MudInput T="string" bind-Text="_searchString" OnKeyDown="OnSearch" Adornment="Adornment.End" AdornmentIcon="@Icons.Material.Filled.Search"></MudInput>
+</MudPaper>
+
+@code{
+    [Parameter]
+    public IEventBus? EventBus { get; set; }
+    private string _searchString = "";
+    
+    private void OnSearch(KeyboardEventArgs value)
+    {
+        if(value.Key != "Enter")
+            return;
+        EventBus?.Publish(EventlList.Searchbar_OnSearch, _searchString);
+    }
+    
+
+}

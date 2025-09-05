@@ -1,0 +1,46 @@
+﻿@page "/"
+@using WebShop.App.Services
+@using WebShop.EventBus
+@inject IModuleLoadService ModuleLoadService
+
+@if(ModuleLoadService.IsModuleLoaded("Webshop.Searchbar"))
+{
+    var module = ModuleLoadService.GetModule("Webshop.Searchbar");
+    <DynamicComponent Type="@module.Type" Parameters="_searchbarParameter"></DynamicComponent>
+    <MudText>Suche: @searchString</MudText>
+}
+else
+{
+    <p>Loading search bar...</p>
+}
+
+<PageTitle>Home</PageTitle>
+
+<h1>Hello, world!</h1>
+
+Welcome to your new app.
+
+@code {
+    private Dictionary<string, object> _searchbarParameter = new Dictionary<string, object>();
+    private EventBus _eventBus = new EventBus();
+    private string searchString = "";
+    
+    protected override async Task OnInitializedAsync()
+    {
+        await base.OnInitializedAsync();
+        if(ModuleLoadService.IsModuleLoaded("Webshop.Searchbar"))
+        {
+            _searchbarParameter = new Dictionary<string, object>()
+            {
+                { "EventBus", _eventBus }
+            };
+        }
+        StateHasChanged();
+        
+        _eventBus.Subscribe(EventlList.Searchbar_OnSearch, payload =>
+        {
+            searchString = payload?.ToString();
+        });
+    }
+}
+
